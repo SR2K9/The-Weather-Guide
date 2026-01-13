@@ -1,15 +1,17 @@
+import dotenv from 'dotenv';
+dotenv.config();
 import express from 'express';
 import axios from 'axios';
 
 const app = express();
-const port = 3000;
+const port = process.env.port || 3000;
 
 app.use(express.static("public"));
 app.set("view engine", "ejs");
 
 
+const API_KEY = process.env.API_KEY;
 const API_URL = "https://api.openweathermap.org/data/2.5/weather";
-const API_KEY = "6a3debf9e832ab20b822666528da10b0";
 
 app.get("/", (req, res) => {
     res.render("home.ejs", { weather: null, error: null });
